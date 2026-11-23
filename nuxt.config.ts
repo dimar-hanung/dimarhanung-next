@@ -111,6 +111,9 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      include: ['mermaid'],
+    },
     server: {
       fs: {
         allow: [realNodeModules],
