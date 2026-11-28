@@ -305,29 +305,40 @@ function piecesOnScreen(page: HTMLElement) {
   return found.sort((a, b) => a.row - b.row || a.left - b.left);
 }
 
-// Each cursor starts just outside the screen, spread around its edges.
+// Each cursor starts just outside the screen, spread around its edges, far
+// enough out that its name tag (right of the arrow) is off screen too.
 function placeCursors(root: HTMLElement): Cursor[] {
   const members = [...root.querySelectorAll<HTMLElement>(".swarm-member")];
+  const halfWidth = window.innerWidth / 2;
+  const halfHeight = window.innerHeight / 2;
   return members.map((member, index) => {
+    const el = member.querySelector<HTMLElement>(".swarm-cursor")!;
+    const tag = el.querySelector<HTMLElement>(".swarm-tag");
+    el.classList.remove("is-flipped"); // measure the tag on its usual side
+    const tagWidth = tag?.offsetWidth ?? 0;
+    const tagReach = tag ? tag.offsetLeft + tagWidth + TAG_EDGE_PX : 0;
     const angle = (index / members.length) * Math.PI * 2 + random(-0.3, 0.3);
-    const halfWidth = window.innerWidth / 2;
-    const halfHeight = window.innerHeight / 2;
-    const reach = Math.min((halfWidth + 40) / Math.abs(Math.cos(angle)), (halfHeight + 40) / Math.abs(Math.sin(angle)));
+    const reach = Math.min(
+      (halfWidth + 40 + tagReach) / Math.abs(Math.cos(angle)),
+      (halfHeight + 40) / Math.abs(Math.sin(angle)),
+    );
     const x = halfWidth + Math.cos(angle) * reach;
     const y = halfHeight + Math.sin(angle) * reach;
-    const el = member.querySelector<HTMLElement>(".swarm-cursor")!;
     el.style.transform = `translate(${x}px, ${y}px)`;
-    const tag = el.querySelector<HTMLElement>(".swarm-tag");
-    return {
+    const cursor = {
       el,
       selection: member.querySelector<HTMLElement>(".swarm-selection")!,
       caret: member.querySelector<HTMLElement>(".swarm-caret")!,
       tag,
-      tagReach: tag ? tag.offsetLeft + tag.offsetWidth + TAG_EDGE_PX : 0,
-      tagWidth: tag?.offsetWidth ?? 0,
+      tagReach,
+      tagWidth,
       x,
       y,
     };
+    // Above or below the screen near its right edge: the tag starts on the
+    // left, so it does not cross the edge on the way in.
+    if (x <= window.innerWidth) el.classList.toggle("is-flipped", tagFlips(cursor, x));
+    return cursor;
   });
 }
 
@@ -436,12 +447,18 @@ function moveCursor(current: Run, cursor: Cursor, x: number, y: number, options:
 function flipTag(current: Run, cursor: Cursor, x: number, options: KeyframeAnimationOptions) {
   const tag = cursor.tag;
   if (!tag) return;
-  const flip = x + cursor.tagReach > window.innerWidth && x >= cursor.tagWidth + TAG_EDGE_PX;
+  const flip = tagFlips(cursor, x);
   if (flip === cursor.el.classList.contains("is-flipped")) return;
   const before = tag.offsetLeft;
   cursor.el.classList.toggle("is-flipped", flip);
   const shift = before - tag.offsetLeft;
   void play(current, tag.animate([{ translate: `${shift}px 0` }, { translate: "0 0" }], { ...options, fill: "backwards" }));
+}
+
+// Whether a cursor's tag hangs left of its arrow at x: when it would pass
+// the right edge of the screen, and it fits on the left.
+function tagFlips(cursor: Cursor, x: number) {
+  return x + cursor.tagReach > window.innerWidth && x >= cursor.tagWidth + TAG_EDGE_PX;
 }
 
 // Keeps the animation so stop() can cancel it. Resolves to whether this run
