@@ -822,11 +822,11 @@
   }
 }
 
-/* Pieces still to come while the build runs. The fail-safe animation is the
-   same one (same name), so it keeps counting from the pending frame. */
+/* Pieces still to come while the build runs. They wait until they scroll
+   into view, so there is no timed fail-safe here: if the script fails it
+   shows every piece (page-start.vue), and the build ends on any click. */
 .home-page[data-theme="swarm"] [data-swarm-hidden] {
   visibility: hidden;
-  animation: swarm-show 1ms 7000ms both;
 }
 
 @keyframes swarm-show {
@@ -841,8 +841,14 @@
   text-shadow: none;
 }
 
+/* The overlay lies over the whole page (not the screen), so the cursors
+   scroll with what they build. */
+.home-page[data-theme="swarm"] {
+  position: relative;
+}
+
 .home-page[data-theme="swarm"] .swarm-overlay {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 60;
   overflow: hidden;
