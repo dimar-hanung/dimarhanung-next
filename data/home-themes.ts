@@ -22,6 +22,7 @@ export const HOME_THEME_IDS = [
   "retro-os",
   "pixel",
   "lab",
+  "swarm",
 ] as const;
 
 export type HomeThemeId = (typeof HOME_THEME_IDS)[number];
@@ -171,6 +172,18 @@ export const HOME_THEMES: Record<HomeThemeId, HomeTheme> = {
     fontFaces: ['600 1em "Barlow Condensed"', 'italic 500 1em "Barlow Condensed"', '400 1em "Barlow"', '300 1em "Quicksand"'],
     scheme: "dark",
     thumbnail: "/home/themes/lab.webp",
+  },
+
+  // ---- theme: swarm (edit only inside this block) ----
+  // "Mouse Swarm": a shared design canvas. Ten multiplayer cursors build the
+  // page when it opens in this theme (themes/swarm/page-start.vue).
+  swarm: {
+    id: "swarm",
+    css: "/home/themes/swarm.css",
+    fonts: ["https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap"],
+    fontFaces: ['400 1em "Inter"', '600 1em "Inter"', '700 1em "Inter"'],
+    scheme: "light",
+    thumbnail: "/home/themes/swarm.webp",
   },
 };
 
