@@ -388,6 +388,9 @@ function piecesOf(page: HTMLElement): Piece[] {
       if (focused && el.contains(focused)) continue;
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
+      // Off to the side in a sideways scroller (the stack row on phones):
+      // page scrolling never brings it into view, so it is not built.
+      if (rect.right <= 0 || rect.left >= window.innerWidth) continue;
       const row = el.closest('[data-part="nav"]') ? -1 : Math.round((rect.top + window.scrollY) / 40);
       found.push({ el, kind, row, left: rect.left });
     }
