@@ -125,8 +125,10 @@ interface Cursor {
   el: HTMLElement;
   selection: HTMLElement;
   caret: HTMLElement;
-  // Room the name tag needs to the right of the point.
+  tag: HTMLElement | null;
+  // Room the name tag needs to the right of the point, and its width.
   tagReach: number;
+  tagWidth: number;
   x: number;
   y: number;
 }
@@ -320,7 +322,9 @@ function placeCursors(root: HTMLElement): Cursor[] {
       el,
       selection: member.querySelector<HTMLElement>(".swarm-selection")!,
       caret: member.querySelector<HTMLElement>(".swarm-caret")!,
+      tag,
       tagReach: tag ? tag.offsetLeft + tag.offsetWidth + TAG_EDGE_PX : 0,
+      tagWidth: tag?.offsetWidth ?? 0,
       x,
       y,
     };
@@ -416,15 +420,28 @@ async function typeIn(current: Run, cursor: Cursor, el: HTMLElement, words: Word
 }
 
 function moveCursor(current: Run, cursor: Cursor, x: number, y: number, options: KeyframeAnimationOptions) {
-  // Near the right edge the name tag moves to the left of the arrow, so it
-  // is not cut off by the screen.
-  cursor.el.classList.toggle("is-flipped", x + cursor.tagReach > window.innerWidth);
   const from = `translate(${cursor.x}px, ${cursor.y}px)`;
   const to = `translate(${x}px, ${y}px)`;
   cursor.x = x;
   cursor.y = y;
   cursor.el.style.transform = to;
+  flipTag(current, cursor, x, options);
   return play(current, cursor.el.animate([{ transform: from }, { transform: to }], { ...options, fill: "backwards" }));
+}
+
+// Near the right edge of the screen the name tag hangs to the left of the
+// arrow, so it is not cut off. When it changes sides it glides across with
+// the cursor's flight (same timing), so a tag that fits at both ends of the
+// flight stays on screen all the way.
+function flipTag(current: Run, cursor: Cursor, x: number, options: KeyframeAnimationOptions) {
+  const tag = cursor.tag;
+  if (!tag) return;
+  const flip = x + cursor.tagReach > window.innerWidth && x >= cursor.tagWidth + TAG_EDGE_PX;
+  if (flip === cursor.el.classList.contains("is-flipped")) return;
+  const before = tag.offsetLeft;
+  cursor.el.classList.toggle("is-flipped", flip);
+  const shift = before - tag.offsetLeft;
+  void play(current, tag.animate([{ translate: `${shift}px 0` }, { translate: "0 0" }], { ...options, fill: "backwards" }));
 }
 
 // Keeps the animation so stop() can cancel it. Resolves to whether this run
