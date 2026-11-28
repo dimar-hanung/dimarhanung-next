@@ -47,7 +47,7 @@ const id: HomeMessages = {
   },
   themes: {
     title: "Ganti tampilan halaman ini",
-    sub: "Sepuluh desain lengkap untuk halaman yang sama. Saya riset dan bangun tiap desain bersama AI, lalu saya periksa dan rapikan sendiri. Pilihan Anda tersimpan untuk kunjungan berikutnya.",
+    sub: "Sebelas desain lengkap untuk halaman yang sama. Saya riset dan bangun tiap desain bersama AI, lalu saya periksa dan rapikan sendiri. Pilihan Anda tersimpan untuk kunjungan berikutnya.",
     listLabel: "Tema",
     current: (name: string, description: string) => `Sekarang: ${name}. ${description}`,
     items: {
@@ -78,6 +78,10 @@ const id: HomeMessages = {
       lab: {
         name: "Lab Gadget Masa Depan",
         description: "Lab dari Steins;Gate: tabung nixie, buku catatan lusuh, angka divergence meter.",
+      },
+      swarm: {
+        name: "Mouse Swarm",
+        description: "Kanvas desain bersama: sepuluh kursor, sebagian di antaranya bot, menyusun halaman ini di depan Anda.",
       },
     },
     extras: {
@@ -120,6 +124,26 @@ const id: HomeMessages = {
       // The sign-off under the footer (themes/lab/page-end.vue). A line from
       // the show, so it stays the same in both languages.
       lab: { signoff: "El Psy Kongroo." },
+
+      // ---- theme: swarm ----
+      swarm: {
+        crew: [
+          { name: "Desainer", bot: false },
+          { name: "Bot tata letak", bot: true },
+          { name: "Penulis", bot: false },
+          { name: "Developer", bot: false },
+          { name: "Bot teks", bot: true },
+          { name: "Editor", bot: false },
+          { name: "Bot gambar", bot: true },
+          { name: "Art director", bot: false },
+          { name: "Bot QA", bot: true },
+          { name: "Peninjau", bot: false },
+        ],
+        replay: "Putar ulang",
+        replayLabel: "Putar ulang animasinya",
+        skip: "Lewati",
+        skipLabel: "Lewati animasinya",
+      },
     },
   },
   work: {
