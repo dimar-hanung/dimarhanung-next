@@ -1,0 +1,962 @@
+/*
+  Mouse Swarm theme ("swarm"): the page as a shared file on a multiplayer
+  design canvas, and a build-in where ten cursors put it together.
+
+  References: Figma's canvas and its UI3 chrome (2024), FigJam's dot grid,
+  and the multiplayer layer every canvas tool has copied since: a colored
+  arrow per person with a name tag, selections drawn in that person's color,
+  a text caret while they type, avatars of who is in the file. The trend this
+  theme is built on is the "what if your website built itself" demo (Joel
+  Califa) and the Swarm Rebuild extension: a swarm of those cursors building
+  a page piece by piece.
+
+  - Canvas: light grey #f0f0f0 under a faint dot grid. Every section is a
+    frame: a white rectangle with no radius and its name above the top-left
+    corner in small grey type, the way the canvas labels frames. Frame names
+    come from the nav's own words (:lang(id) for Indonesian).
+  - Type: Inter, the face of Figma's interface, with optical sizing (the
+    Display cut at heading sizes). 13px chrome, 600 for labels.
+  - Color: ink #1e1e1e and greys from Figma's UI. Blue does the one job it
+    does in the tool: it marks what you can press (#0a6ed1, the button fill,
+    5:1 under white text) and what is selected or hovered (#0c8ce9, the
+    selection line and handles). The current theme and the featured service
+    show as selections with corner handles; the portrait is selected by
+    "Dimar Hanung", whose name tag is the caption. The contact block is the
+    dark panel grey #2c2c2c. The ten cursor colors appear only on the swarm:
+    during the build and in the avatar stack.
+  - Small marks from the tool: the work filters and the language switch are
+    segmented controls, steps are comment pins, the inquiry form is a
+    properties panel with grey fields, hover is a blue outline (never a
+    lift or a shadow).
+  - Extra markup: components/themes/swarm/page-start.vue (the build and its
+    overlay) and nav-actions.vue (avatars and the Replay / Skip button, in
+    the nav slot "nav-actions").
+
+  The build (page-start.vue): on the first view of the page in this theme in
+  a browser session, and on every switch to it, the page renders empty
+  (frames only) and the swarm builds what is on screen: each cursor flies to
+  a piece, selects it with handles and a size label, and the piece drops in
+  or types in. Any click, key or scroll skips it; reduced motion skips it.
+
+  Rule breaks: the frame names sit above each frame. They are the canvas's
+  layer names, small and mixed case, outside the content; the headings
+  inside still say what each section is.
+
+  Scheme: light only. Every rule is scoped to .home-page[data-theme="swarm"].
+*/
+
+.home-page[data-theme="swarm"] {
+  --canvas: #f0f0f0;
+  --frame: #fff;
+  --figma-ink: #1e1e1e;
+  --grey-1: #f5f5f5;
+  --grey-2: #e6e6e6;
+  --grey-3: #c4c4c4;
+  --press: #0a6ed1;
+  --sel: #0c8ce9;
+  --panel: #2c2c2c;
+
+  /* Frames: gap between them, margin on narrow screens, inner padding. */
+  --frame-gap: 30px;
+  --frame-margin: 12px;
+  --frame-pad-x: clamp(20px, 4vw, 48px);
+  --frame-pad-y: clamp(28px, 4vw, 48px);
+  --frame-edge: 0 0 0 1px rgb(0 0 0 / 0.06);
+
+  /* Selection handles: four small squares on the corners of a box drawn
+     inset -4px around the selection. The color is the element's own (a
+     cursor color while the swarm builds, --sel otherwise). */
+  --handles:
+    linear-gradient(#fff 0 0) left 1px top 1px / 6px 6px,
+    linear-gradient(#fff 0 0) right 1px top 1px / 6px 6px,
+    linear-gradient(#fff 0 0) left 1px bottom 1px / 6px 6px,
+    linear-gradient(#fff 0 0) right 1px bottom 1px / 6px 6px,
+    linear-gradient(currentColor 0 0) left top / 8px 8px,
+    linear-gradient(currentColor 0 0) right top / 8px 8px,
+    linear-gradient(currentColor 0 0) left bottom / 8px 8px,
+    linear-gradient(currentColor 0 0) right bottom / 8px 8px;
+
+  --bg: var(--canvas);
+  --surface: var(--frame);
+  --surface-2: var(--frame);
+  --field-bg: var(--grey-1);
+  --nav-bg: var(--frame);
+  --nav-blur: 0px;
+
+  --ink: var(--figma-ink);
+  --ink-2: #4b4b4b;
+  --ink-3: #6b6b6b;
+  --option-ink: var(--figma-ink);
+
+  --line: var(--grey-2);
+  --line-strong: var(--grey-3);
+  --border: 1px;
+  --border-control: 1px;
+
+  --accent: var(--press);
+  --accent-hover: #085bb0;
+  --accent-ink: #fff;
+  --accent-text: var(--press);
+  --accent-line: var(--sel);
+  --accent-soft: #e5f4ff;
+  --accent-soft-ink: #0a5bb0;
+  --focus: var(--sel);
+  --selection: #bde3ff;
+
+  --success: #0f8a4a;
+  --danger: #c7321a;
+
+  --inverse-bg: var(--panel);
+  --inverse-ink: #fff;
+  --inverse-ink-2: var(--grey-3);
+  --inverse-ink-3: #a3a3a3;
+  --inverse-line: #4a4a4a;
+  --inverse-border: 0 solid transparent;
+  --inverse-accent: #4fb3ff;
+
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-control: 6px;
+  --radius-tile: 4px;
+  --radius-card: 0;
+  --radius-panel: 0;
+  --radius-block: 0;
+
+  --shadow-button: none;
+  --shadow-card-hover: none;
+  --shadow-nav: none;
+  --shadow-pop: 0 2px 14px rgb(0 0 0 / 0.15), 0 0 0 0.5px rgb(0 0 0 / 0.2);
+  --shadow-bar: 0 2px 14px rgb(0 0 0 / 0.25);
+
+  --gap: 20px;
+  --lift: 0px;
+
+  /* The dot grid is the page background, so the hero draws no grid. */
+  --grid-mode: none;
+  --grid-bg: transparent;
+
+  --photo-fx: calm;
+  --photo-radius: 0;
+  --photo-bg: var(--grey-2);
+  --photo-border: 0 solid transparent;
+  --photo-shadow: none;
+  --photo-filter: none;
+  --avatar-border: 2px solid #fff;
+  --avatar-shadow: 0 0 0 1px var(--sel);
+  --fx-arc: var(--sel);
+  --fx-arc-core: #fff;
+  --fx-spark: #4fb3ff;
+  --fx-flash: #bde3ff;
+  --fx-tear: #e5f4ff;
+  --fx-scan: var(--figma-ink);
+  --fx-meter-bg: rgb(30 30 30 / 0.85);
+  --fx-meter-ink: #fff;
+  --fx-meter-glow: transparent;
+
+  background-color: var(--canvas);
+  background-image: radial-gradient(circle, rgb(0 0 0 / 0.16) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+  font-feature-settings: "cv11";
+}
+
+.home-page[data-theme="swarm"] :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Type ---------- */
+
+.home-page[data-theme="swarm"] :is(h1, h2, h3, [data-part="proof-value"], [data-part="more-count"]) {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.home-page[data-theme="swarm"] .section-title {
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.home-page[data-theme="swarm"] .section-sub {
+  font-size: 1rem;
+}
+
+/* ---------- Buttons and links ---------- */
+
+.home-page[data-theme="swarm"] :is(.btn-primary, .btn-ghost) {
+  font-weight: 600;
+}
+
+.home-page[data-theme="swarm"] .btn-primary:hover {
+  transform: none;
+}
+
+.home-page[data-theme="swarm"] .btn-ghost {
+  background: var(--frame);
+  color: var(--ink);
+}
+
+/* ---------- Nav: the file's top bar ---------- */
+
+.home-page[data-theme="swarm"] [data-part="nav"] {
+  border-bottom-color: var(--grey-2);
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-inner"] {
+  max-width: none;
+  height: 56px;
+  gap: 24px;
+  padding-inline: 16px;
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-logo"] {
+  border-radius: 6px;
+  background: var(--figma-ink);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-name"] {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-links"] {
+  gap: 2px;
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-link"] {
+  padding: 6px 10px;
+  border-radius: 5px;
+  color: var(--ink-2);
+  transition: background-color 150ms ease-out;
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-link"]:hover {
+  background: var(--grey-1);
+  color: var(--ink);
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-actions"] {
+  gap: 10px;
+}
+
+/* EN/ID: a segmented control. */
+.home-page[data-theme="swarm"] [data-part="nav-lang"] {
+  height: 32px;
+  padding: 2px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--grey-1);
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-lang-option"] {
+  width: 30px;
+  border-radius: 5px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-lang-option"][aria-current="page"] {
+  background: var(--frame);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.home-page[data-theme="swarm"] [data-part="nav-cta"] {
+  height: 32px;
+  padding-inline: 12px;
+  font-size: 0.8125rem;
+}
+
+/* Who is in the file, and the build button (nav-actions.vue). */
+.home-page[data-theme="swarm"] .swarm-presence {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-page[data-theme="swarm"] .swarm-avatars {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .home-page[data-theme="swarm"] .swarm-avatars {
+    display: flex;
+  }
+}
+
+.home-page[data-theme="swarm"] .swarm-avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--c-ink);
+  box-shadow: 0 0 0 2px var(--frame);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.home-page[data-theme="swarm"] .swarm-avatar:first-child {
+  margin-left: 0;
+}
+
+/* Bots have square avatars, as plugins and widgets do. */
+.home-page[data-theme="swarm"] .swarm-avatar.is-bot {
+  border-radius: 7px;
+}
+
+.home-page[data-theme="swarm"] .swarm-avatar.is-more {
+  background: var(--grey-2);
+  color: var(--ink-2);
+}
+
+.home-page[data-theme="swarm"] .swarm-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  background: var(--grey-1);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 150ms ease-out;
+}
+
+.home-page[data-theme="swarm"] .swarm-control:hover {
+  background: var(--grey-2);
+}
+
+.home-page[data-theme="swarm"] .swarm-control svg {
+  flex: none;
+  fill: currentColor;
+}
+
+/* Under lg the nav is tight: an icon button, named by its aria-label. */
+.home-page[data-theme="swarm"] .swarm-control-text {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .home-page[data-theme="swarm"] .swarm-control-text {
+    display: grid;
+  }
+}
+
+.home-page[data-theme="swarm"] .swarm-control-text > span {
+  grid-area: 1 / 1;
+}
+
+.home-page[data-theme="swarm"] .swarm-control-text > .is-off {
+  visibility: hidden;
+}
+
+/* ---------- Frames ---------- */
+
+.home-page[data-theme="swarm"] [data-part="hero"] {
+  padding-block: calc(var(--frame-gap) + 10px) var(--frame-gap);
+  border-bottom: 0;
+}
+
+.home-page[data-theme="swarm"] [data-part="hero-grid-lines"] {
+  display: none;
+}
+
+.home-page[data-theme="swarm"] :is([data-part="themes"], [data-part="work"], [data-part="services"], [data-part="process"], [data-part="contact"], [data-part="more"]) {
+  padding-block: var(--frame-gap);
+}
+
+.home-page[data-theme="swarm"] [data-part="services"] {
+  border-block: 0;
+  background: transparent;
+}
+
+.home-page[data-theme="swarm"] :is(
+    [data-part="hero-inner"],
+    [data-part="themes"] > div,
+    [data-part="work"] > div,
+    [data-part="services"] > div,
+    [data-part="process"] > div,
+    [data-part="more"] > div
+  ) {
+  position: relative;
+  max-width: min(80rem, calc(100% - 2 * var(--frame-margin)));
+  padding: var(--frame-pad-y) var(--frame-pad-x);
+  background: var(--frame);
+  box-shadow: var(--frame-edge);
+}
+
+/* The contact block is a dark frame of its own. */
+.home-page[data-theme="swarm"] [data-part="contact"] > div {
+  max-width: min(80rem, calc(100% - 2 * var(--frame-margin)));
+  padding: 0;
+}
+
+.home-page[data-theme="swarm"] [data-part="contact-panel"] {
+  position: relative;
+  margin-inline: 0;
+  padding: var(--frame-pad-y) var(--frame-pad-x);
+}
+
+/* Frame names, above each frame's top-left corner. Hidden from screen
+   readers (the empty alt text after the slash). */
+.home-page[data-theme="swarm"] :is(
+    [data-part="hero-inner"],
+    [data-part="themes"] > div,
+    [data-part="work"] > div,
+    [data-part="services"] > div,
+    [data-part="process"] > div,
+    [data-part="contact-panel"],
+    [data-part="more"] > div
+  )::before {
+  content: var(--frame-name) / "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  padding: 3px 6px 3px 0;
+  background: var(--canvas);
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.home-page[data-theme="swarm"] [data-part="hero-inner"] {
+  --frame-name: "Intro";
+}
+.home-page[data-theme="swarm"] [data-part="themes"] > div {
+  --frame-name: "Themes";
+}
+.home-page[data-theme="swarm"] [data-part="work"] > div {
+  --frame-name: "Work";
+}
+.home-page[data-theme="swarm"] [data-part="services"] > div {
+  --frame-name: "Services";
+}
+.home-page[data-theme="swarm"] [data-part="process"] > div {
+  --frame-name: "How I work";
+}
+.home-page[data-theme="swarm"] [data-part="contact-panel"] {
+  --frame-name: "Contact";
+}
+.home-page[data-theme="swarm"] [data-part="more"] > div {
+  --frame-name: "More";
+}
+.home-page[data-theme="swarm"]:lang(id) [data-part="themes"] > div {
+  --frame-name: "Tema";
+}
+.home-page[data-theme="swarm"]:lang(id) [data-part="work"] > div {
+  --frame-name: "Proyek";
+}
+.home-page[data-theme="swarm"]:lang(id) [data-part="services"] > div {
+  --frame-name: "Layanan";
+}
+.home-page[data-theme="swarm"]:lang(id) [data-part="process"] > div {
+  --frame-name: "Cara kerja";
+}
+.home-page[data-theme="swarm"]:lang(id) [data-part="contact-panel"] {
+  --frame-name: "Kontak";
+}
+.home-page[data-theme="swarm"]:lang(id) [data-part="more"] > div {
+  --frame-name: "Lainnya";
+}
+
+/* Selected on the canvas: a blue line and four corner handles. The current
+   theme, the featured service and the portrait. */
+.home-page[data-theme="swarm"] :is(
+    [data-part="theme-option"][aria-pressed="true"],
+    [data-part="service-card"][data-featured],
+    [data-part="photo"][data-variant="portrait"]
+  )::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -4px;
+  color: var(--sel);
+  background: var(--handles);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+
+.home-page[data-theme="swarm"] [data-part="hero-layout"] {
+  padding-block: 8px 40px;
+}
+
+@media (min-width: 640px) {
+  .home-page[data-theme="swarm"] [data-part="hero-layout"] {
+    padding-block: 24px 56px;
+  }
+}
+
+.home-page[data-theme="swarm"] [data-part="hero-intro"] {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="hero-title"] {
+  font-size: clamp(2.375rem, 5.4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+/* The second half reads as text selected on the canvas. */
+.home-page[data-theme="swarm"] [data-part="hero-title-accent"] {
+  padding-inline: 2px;
+  background: var(--selection);
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.home-page[data-theme="swarm"] [data-part="hero-lead"] {
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="photo"][data-variant="portrait"] {
+  box-shadow: 0 0 0 1px var(--sel);
+}
+
+/* The caption's name is Dimar's own name tag, with his cursor pointing at
+   the portrait he has selected. */
+.home-page[data-theme="swarm"] [data-part="hero-caption"] {
+  margin-top: 18px;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="hero-caption-name"] {
+  position: relative;
+  display: table;
+  margin: 0 0 8px 14px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--press);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.home-page[data-theme="swarm"] [data-part="hero-caption-name"]::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: -14px;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 2.4 17.6 8.6 10.9 10.6 8.4 17.5Z' fill='%230a6ed1' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.home-page[data-theme="swarm"] [data-part="proof"] {
+  border-top-color: var(--grey-2);
+}
+
+.home-page[data-theme="swarm"] [data-part="proof-value"] {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.home-page[data-theme="swarm"] [data-part="proof-label"] {
+  font-size: 0.8125rem;
+}
+
+/* ---------- Themes ---------- */
+
+.home-page[data-theme="swarm"] [data-part="theme-option"] {
+  border-color: var(--grey-2);
+  box-shadow: none;
+}
+
+.home-page[data-theme="swarm"] [data-part="theme-option"][aria-pressed="true"] {
+  border-color: var(--sel);
+  box-shadow: none;
+}
+
+.home-page[data-theme="swarm"] [data-part="theme-thumb"] {
+  border-radius: 2px;
+  background: var(--grey-1);
+}
+
+/* The selection marks the current theme. */
+.home-page[data-theme="swarm"] [data-part="theme-check"] {
+  display: none;
+}
+
+.home-page[data-theme="swarm"] [data-part="theme-name"] {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.home-page[data-theme="swarm"] [data-part="theme-option"][aria-pressed="true"] [data-part="theme-name"] {
+  color: var(--accent-text);
+}
+
+/* ---------- Work ---------- */
+
+/* Filters: a segmented control. */
+.home-page[data-theme="swarm"] [data-part="work-filters"] {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--grey-1);
+}
+
+.home-page[data-theme="swarm"] [data-part="work-filter"] {
+  height: 30px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 5px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="work-filter"][aria-pressed="true"] {
+  background: var(--frame);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.home-page[data-theme="swarm"] [data-part="work-card"] {
+  border-color: var(--grey-2);
+}
+
+.home-page[data-theme="swarm"] [data-part="work-media"] {
+  background: var(--grey-1);
+}
+
+.home-page[data-theme="swarm"] [data-part="work-card-title"] {
+  font-size: 1.125rem;
+}
+
+/* ---------- Services ---------- */
+
+.home-page[data-theme="swarm"] [data-part="service-card"] {
+  position: relative;
+  border-color: var(--grey-2);
+}
+
+.home-page[data-theme="swarm"] [data-part="service-card"][data-featured] {
+  border-color: var(--sel);
+  box-shadow: none;
+}
+
+.home-page[data-theme="swarm"] [data-part="service-icon"] {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--grey-1);
+  color: var(--ink);
+}
+
+/* ---------- Process: steps as comment pins ---------- */
+
+.home-page[data-theme="swarm"] [data-part="step"] {
+  --step-connector: var(--grey-3);
+}
+
+.home-page[data-theme="swarm"] [data-part="step"]::before {
+  background: var(--step-connector);
+}
+
+@media (min-width: 640px) {
+  .home-page[data-theme="swarm"] [data-part="step"]::before {
+    height: 1px;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-page[data-theme="swarm"] [data-part="step"]::before {
+    width: 1px;
+  }
+}
+
+.home-page[data-theme="swarm"] [data-part="step-number"] {
+  border: 0;
+  border-radius: 50% 50% 50% 4px;
+  background: var(--figma-ink);
+  color: #fff;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Contact ---------- */
+
+.home-page[data-theme="swarm"] [data-part="contact-button"] {
+  height: 32px;
+  padding-inline: 12px;
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="contact-button"]:hover {
+  color: var(--inverse-ink);
+}
+
+/* The inquiry form is a properties panel: compact grey fields. */
+.home-page[data-theme="swarm"] [data-part="form-card"] {
+  border-radius: 8px;
+}
+
+.home-page[data-theme="swarm"] [data-part="field-label"] {
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="field-input"] {
+  padding: 9px 12px;
+  border-color: transparent;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="field-input"]:hover {
+  border-color: var(--grey-2);
+}
+
+.home-page[data-theme="swarm"] [data-part="field-input"]:focus {
+  border-color: var(--sel);
+  background: var(--frame);
+  box-shadow: 0 0 0 1px var(--sel);
+}
+
+.home-page[data-theme="swarm"] [data-part="field-input"][aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.home-page[data-theme="swarm"] [data-part="option"] {
+  height: 32px;
+  padding-inline: 12px;
+  border-color: var(--grey-2);
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="option"][data-flash] {
+  animation: swarm-option-flash 0.8s ease 2;
+}
+
+@keyframes swarm-option-flash {
+  50% {
+    box-shadow: 0 0 0 4px rgb(12 140 233 / 0.3);
+  }
+}
+
+.home-page[data-theme="swarm"] [data-part="success-summary"] {
+  border-radius: 6px;
+}
+
+/* ---------- Beyond client work ---------- */
+
+.home-page[data-theme="swarm"] [data-part="more-item"] {
+  border-color: var(--grey-2);
+  border-radius: 0;
+}
+
+/* ---------- Footer and phone bar ---------- */
+
+/* The footer is the canvas's bottom bar, white like the top bar. */
+.home-page[data-theme="swarm"] [data-part="footer"] {
+  margin-top: var(--frame-gap);
+  border-top-color: var(--grey-2);
+  background: var(--frame);
+  font-size: 0.8125rem;
+}
+
+.home-page[data-theme="swarm"] [data-part="phone-bar"] {
+  border-radius: 10px;
+}
+
+/* ---------- The build (themes/swarm/page-start.vue) ---------- */
+
+/* Pending: the page rendered empty for the build, frames only. These are
+   the pieces in PIECES in page-start.vue; keep the two lists in step. The
+   animation is the fail-safe: if the script does not start the build, every
+   piece shows after 2.5s anyway. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-page[data-theme="swarm"] > [data-swarm-build][data-state="pending"] ~ * :is(
+      [data-part="nav-brand"],
+      [data-part="nav-links"],
+      [data-part="nav-lang"],
+      [data-part="nav-cta"],
+      [data-part="hero-id"],
+      [data-part="hero-intro"],
+      [data-part="hero-title"],
+      [data-part="hero-lead"],
+      [data-part="hero-actions"] > *,
+      [data-part="hero-meta-item"],
+      [data-part="hero-figure"],
+      [data-part="proof-item"],
+      [data-part="section-title"],
+      [data-part="section-sub"],
+      [data-part="theme-option"],
+      [data-part="work-filters"],
+      [data-part="work-card"],
+      [data-part="work-see-all"],
+      [data-part="service-card"],
+      [data-part="services-price"],
+      [data-part="step"],
+      [data-part="contact-lead"],
+      [data-part="contact-email"],
+      [data-part="contact-actions"],
+      [data-part="contact-facts"],
+      [data-part="form-card"],
+      [data-part="more-title"],
+      [data-part="more-item"],
+      [data-part="footer"] > div
+    ):not(:focus-within) {
+    visibility: hidden;
+    animation: swarm-show 1ms 2500ms both;
+  }
+}
+
+/* Pieces still to come while the build runs. They wait until they scroll
+   into view, so there is no timed fail-safe here: if the script fails it
+   shows every piece (page-start.vue), and the build ends on any click. */
+.home-page[data-theme="swarm"] [data-swarm-hidden] {
+  visibility: hidden;
+}
+
+@keyframes swarm-show {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Text not typed yet (a CSS highlight over the rest of the piece). */
+.home-page[data-theme="swarm"] ::highlight(swarm-untyped) {
+  color: transparent;
+  text-shadow: none;
+}
+
+/* The overlay lies over the whole page (not the screen), so the cursors
+   scroll with what they build. */
+.home-page[data-theme="swarm"] {
+  position: relative;
+}
+
+.home-page[data-theme="swarm"] .swarm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--font-body);
+}
+
+.home-page[data-theme="swarm"] :is(.swarm-cursor, .swarm-selection, .swarm-caret) {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.home-page[data-theme="swarm"] .swarm-cursor {
+  will-change: transform;
+}
+
+/* The arrow's tip (3, 2.4 in its viewBox) sits on the cursor's point. */
+.home-page[data-theme="swarm"] .swarm-arrow {
+  position: absolute;
+  top: -2.4px;
+  left: -3px;
+  overflow: visible;
+  fill: var(--c);
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3));
+}
+
+.home-page[data-theme="swarm"] .swarm-tag {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--c);
+  color: var(--c-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* Near the right edge of the screen (page-start.vue): the tag hangs to the
+   left of the arrow instead. */
+.home-page[data-theme="swarm"] .swarm-cursor.is-flipped .swarm-tag {
+  right: 4px;
+  left: auto;
+}
+
+.home-page[data-theme="swarm"] .swarm-bot {
+  flex: none;
+  fill: currentColor;
+}
+
+.home-page[data-theme="swarm"] .swarm-selection {
+  border: 1.5px solid currentColor;
+  color: var(--c);
+  opacity: 0;
+}
+
+.home-page[data-theme="swarm"] .swarm-selection::before {
+  content: "";
+  position: absolute;
+  inset: -4.75px;
+  background: var(--handles);
+  background-repeat: no-repeat;
+}
+
+/* The selection's size under it, in the cursor's color. */
+.home-page[data-theme="swarm"] .swarm-selection::after {
+  content: attr(data-size);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--c);
+  color: var(--c-ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-page[data-theme="swarm"] .swarm-caret {
+  width: 2px;
+  margin-left: 1px;
+  background: var(--c);
+  opacity: 0;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing to replay: the page always shows at once. */
+  .home-page[data-theme="swarm"] .swarm-control {
+    display: none;
+  }
+
+  .home-page[data-theme="swarm"] [data-part="option"][data-flash] {
+    animation: none;
+  }
+}

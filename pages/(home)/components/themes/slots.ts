@@ -9,8 +9,9 @@ import type { HomeThemeId } from "~/data/home-themes";
 // - hero-start  top of the hero, inside its container
 // - hero-end    bottom of the hero, after the proof strip
 // - page-end    last thing inside the page root, after the footer
+// - nav-actions start of the nav's action group, before the EN/ID switch
 // Copy for a slot goes in locales/home under themes.extras.<theme id>.
-export const HOME_THEME_SLOTS = ["page-start", "hero-start", "hero-end", "page-end"] as const;
+export const HOME_THEME_SLOTS = ["page-start", "hero-start", "hero-end", "page-end", "nav-actions"] as const;
 export type HomeThemeSlot = (typeof HOME_THEME_SLOTS)[number];
 
 const loaders = import.meta.glob<{ default: Component }>("./*/*.vue");

@@ -64,7 +64,7 @@ const en = {
   },
   themes: {
     title: "Change the look of this page",
-    sub: "Ten complete designs for this same page. I researched and built each one with AI, then checked and edited it by hand. Your pick is saved for your next visit.",
+    sub: "Eleven complete designs for this same page. I researched and built each one with AI, then checked and edited it by hand. Your pick is saved for your next visit.",
     listLabel: "Themes",
     current: (name: string, description: string) => `Now showing ${name}. ${description}`,
     items: {
@@ -89,6 +89,10 @@ const en = {
       lab: {
         name: "Future Gadget Lab",
         description: "The lab from Steins;Gate: nixie tubes, worn notebooks, divergence readouts.",
+      },
+      swarm: {
+        name: "Mouse Swarm",
+        description: "A shared design canvas where ten cursors, some of them bots, build the page while you watch.",
       },
     } satisfies Record<HomeThemeId, ThemeCopy>,
     // Copy for a theme's slot components (pages/(home)/components/themes/<id>/).
@@ -136,6 +140,30 @@ const en = {
       // The sign-off under the footer (themes/lab/page-end.vue). A line from
       // the show, so it stays the same in both languages.
       lab: { signoff: "El Psy Kongroo." },
+
+      // ---- theme: swarm ----
+      swarm: {
+        // Name tags of the cursors that build the page (themes/swarm/page-start.vue),
+        // in the order they join; phones get the first six. Bots get a robot mark.
+        crew: [
+          { name: "Designer", bot: false },
+          { name: "Layout bot", bot: true },
+          { name: "Writer", bot: false },
+          { name: "Developer", bot: false },
+          { name: "Copy bot", bot: true },
+          { name: "Editor", bot: false },
+          { name: "Image bot", bot: true },
+          { name: "Art director", bot: false },
+          { name: "QA bot", bot: true },
+          { name: "Reviewer", bot: false },
+        ],
+        // The build button in the nav (themes/swarm/nav-actions.vue). The
+        // label is the button's full name; it starts with the visible word.
+        replay: "Replay",
+        replayLabel: "Replay the build",
+        skip: "Skip",
+        skipLabel: "Skip the build",
+      },
     },
   },
   work: {

@@ -24,6 +24,8 @@
       </nav>
 
       <div data-part="nav-actions" class="ml-auto flex items-center gap-2 sm:gap-3">
+        <HomeThemeSlot name="nav-actions" />
+
         <div
           data-part="nav-lang"
           role="group"
@@ -66,6 +68,7 @@
 </template>
 
 <script setup lang="ts">
+import HomeThemeSlot from "./HomeThemeSlot.vue";
 import {
   HOME_LANG_COOKIE,
   HOME_LANG_COOKIE_MAX_AGE,
