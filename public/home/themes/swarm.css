@@ -891,6 +891,13 @@
   white-space: nowrap;
 }
 
+/* Near the right edge of the screen (page-start.vue): the tag hangs to the
+   left of the arrow instead. */
+.home-page[data-theme="swarm"] .swarm-cursor.is-flipped .swarm-tag {
+  right: 4px;
+  left: auto;
+}
+
 .home-page[data-theme="swarm"] .swarm-bot {
   flex: none;
   fill: currentColor;

@@ -101,6 +101,8 @@ const WORDS_PER_STEP = 2;
 const MAX_TYPE_STEPS = 10;
 const TYPE_STEP_MS = 65;
 const LEAVE_MS = 260;
+// Space kept between a name tag and the right edge of the screen.
+const TAG_EDGE_PX = 8;
 // About this many pieces per cursor at full speed: with more on screen, the
 // whole build speeds up so it stays around 3-4s.
 const PIECES_PER_CURSOR = 2.5;
@@ -123,6 +125,8 @@ interface Cursor {
   el: HTMLElement;
   selection: HTMLElement;
   caret: HTMLElement;
+  // Room the name tag needs to the right of the point.
+  tagReach: number;
   x: number;
   y: number;
 }
@@ -311,10 +315,12 @@ function placeCursors(root: HTMLElement): Cursor[] {
     const y = halfHeight + Math.sin(angle) * reach;
     const el = member.querySelector<HTMLElement>(".swarm-cursor")!;
     el.style.transform = `translate(${x}px, ${y}px)`;
+    const tag = el.querySelector<HTMLElement>(".swarm-tag");
     return {
       el,
       selection: member.querySelector<HTMLElement>(".swarm-selection")!,
       caret: member.querySelector<HTMLElement>(".swarm-caret")!,
+      tagReach: tag ? tag.offsetLeft + tag.offsetWidth + TAG_EDGE_PX : 0,
       x,
       y,
     };
@@ -410,6 +416,9 @@ async function typeIn(current: Run, cursor: Cursor, el: HTMLElement, words: Word
 }
 
 function moveCursor(current: Run, cursor: Cursor, x: number, y: number, options: KeyframeAnimationOptions) {
+  // Near the right edge the name tag moves to the left of the arrow, so it
+  // is not cut off by the screen.
+  cursor.el.classList.toggle("is-flipped", x + cursor.tagReach > window.innerWidth);
   const from = `translate(${cursor.x}px, ${cursor.y}px)`;
   const to = `translate(${x}px, ${y}px)`;
   cursor.x = x;
