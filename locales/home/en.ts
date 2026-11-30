@@ -27,7 +27,7 @@ const en = {
   seo: {
     title: "Dimar Hanung | Freelance Software Engineer",
     description:
-      "I build web apps fast with AI, and they hold up in production. 6+ years of experience, from first idea to a stable release.",
+      "I build apps fast with AI, and they hold up in production. 6+ years of experience, from first idea to a stable release.",
     ogLocale: "en_US",
   },
   nav: {
@@ -44,7 +44,7 @@ const en = {
   hero: {
     intro: "Dimar Hanung · Software Engineer, 6+ years",
     role: "Software Engineer, 6+ years",
-    titleStart: "I ship web apps fast with AI,",
+    titleStart: "I ship apps fast with AI,",
     titleAccent: "and they hold up in production.",
     lead: "Strong fundamentals and a safe way of working with AI: I pick up whatever stack your product needs and take it from first idea to a stable release.",
     discuss: "Discuss your project",
