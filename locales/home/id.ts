@@ -10,7 +10,7 @@ const id: HomeMessages = {
   seo: {
     title: "Dimar Hanung | Software Engineer Freelance",
     description:
-      "Saya membangun aplikasi web dengan cepat berkat AI, dan tetap stabil di production. Pengalaman 6+ tahun, dari ide awal sampai rilis yang stabil.",
+      "Saya membangun aplikasi dengan cepat berkat AI, tetap aman dan stabil di production. Pengalaman 6+ tahun, dari ide awal sampai rilis yang stabil.",
     ogLocale: "id_ID",
   },
   nav: {
@@ -27,8 +27,8 @@ const id: HomeMessages = {
   hero: {
     intro: "Dimar Hanung · Software Engineer, 6+ tahun",
     role: "Software Engineer, 6+ tahun",
-    titleStart: "Aplikasi web selesai cepat dengan AI,",
-    titleAccent: "tetap stabil saat dipakai ribuan orang.",
+    titleStart: "Aplikasi selesai cepat dengan AI,",
+    titleAccent: "tetap aman dan stabil saat dipakai ribuan orang.",
     lead: "Fondasi yang kuat dan cara pakai AI yang aman: saya bisa langsung bekerja dengan stack apa pun yang dipakai produk Anda, dari ide awal sampai rilis yang stabil.",
     discuss: "Diskusikan proyek Anda",
     seeWork: "Lihat proyek",
