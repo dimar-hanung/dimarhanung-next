@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-60 0 1720 500" preserveAspectRatio="none">
+  <defs>
+    <g id="grove" fill="#155a5a">
+      <path d="M0 0q2-20-6-36Q5-17 3 0Zm-21-3q4-23 12-28A53 53 0 0 0-18-3z"/>
+      <path d="M-6-34q-11 4-12 12-3-6 6-13l-12-1q7-5 14-2l-9-8q10 0 13 8 3-9 12-9l-10 10q9-6 15 2l-13-1q7 1 9 10l-8-6-1 6zm-6 7q-8-5-11 3 0-7 7-7l-9-3q10-1 14 6 7-6 13 1l-10-1q6 3 4 9l-7-8-4 6z"/>
+    </g>
+    <g id="house">
+      <path stroke="#143f42" stroke-width="1.7" d="M0 0v-7m5 7v-7m12 7v-7m7 7v-7"/>
+      <path fill="#f2bf79" d="M0-4v-10l6-7 4 3 4 14z"/>
+      <path fill="#ae6646" d="M10-15h14v11H10z"/>
+      <path fill="#ff9150" d="m-4-12 10-11 16 1 7 10H10l-5-6-4 6z"/>
+      <path fill="#693f36" d="m6-23 5 9 17 2H10zm-2 13h3v6H4zm9 1h3v3h-3zm6 0h2v3h-2z"/>
+    </g>
+  </defs>
+  <!-- The reflected silhouettes extend just beyond the rock shelves -->
+  <path fill="#11797c" d="m165 241 276-10 96 3-27 4-65 1-32 3 25 2-94 4 64 3-82 6H135zm739 0 88-4 26-5 363-2 249 54-188 9-213-14-71 4-96-4 61-6-42-5 115-4-51-6-24-6-94 1-39-3 124-3z"/>
+  <path fill="#0a686c" d="m148 257 146-4 102 8-111 3 31 2-134 5zm951 14 82-5 279-6-74 20-131-5-40 2z"/>
+  <path fill="#266967" d="M-60 101q58-26 107-1l40 11 24 20 5-1 14 6 33 24 54 8 24-7 21 4 12 10 15 3 27 21 42 8 16 7 10 1 9 6 35 3 11 8 71 1 27 3-101 1-126 8-244 1H-60Z"/>
+  <path fill="#579880" d="m149 155 22 8 42 6 30-6 11 1 22 13 14 2 27 21-43-10-10-7-21 1-16-6-17 1zm177 49 34 6 15 6 12 2 18 8-21-3-26-9z"/>
+  <!-- Split rocks off the end of the point -->
+  <path fill="#246663" d="M973 238l11-11 5-11 10-4 10 2 9 8 5 9 17 7-24 3-41-1zm-30 1 5-8 6 1 3 8z"/>
+  <path fill="#adac71" d="m973 238 11-11 5-11 10-4-8 8-1 6-8 11zm-30 1 6-8-2 6z"/>
+  <!-- East-facing cliffs -->
+  <path fill="#1c6664" d="m1012 236 38-6 21-13 20-5 17-14 18-26 23-5 16-12 34-1 25 13 13-2 27-25 43-6 22-15 20-28 19-3 24-17 34 9 29 20 63 11 27-7 49-31 66-23v219l-394 11-120-12-54-17-13-11-27-3z"/>
+  <path fill="#347d69" d="m1071 217 20-5 17-14 18-26 23-5 16-12 34-1-11 6-11 1-18 16-12 6-12 16-3 11-41 15zm134-32 35-21 24-24 43-6 22-15 20-28 19-3 24-17-15 24-20 12-14 22-45 22-23 14-22 19-43 11z"/>
+  <path fill="#85a464" d="m1049 231 20-11 24-5 18-14 16-25 21-7 18-12 10 1-24 15-20 5-17 25-12 17zm198-66 19-23 40-5 26-16 20-27 19-5-24 18-11 23-27 11-38 8z"/>
+  <path fill="#154f54" d="m1149 269 21-26 67-8 20-25 16-27 10-5 11-19 29-3 19 10 30-14 48-9 24-20 37-6 29-1 78 27 72-43v212l-176-10-105-7-16-8-78 2-76-4z"/>
+  <path fill="#247566" d="m1257 210 16-27 10-5 11-19 29-3 19 10-21 2-29 18zm119-53 12-8 31-5 27-19 24-7 50 2-53 7-34 20z"/>
+  <path fill="#103f47" d="m1297 229 15-26 21-4 24-28 18 7 20-8 17 3 18-14 24 11 24-6 22 4 39-26 26-6 18-12 28 3 49-6v194l-177-29z"/>
+  <path fill="#e3bb71" d="m1088 240-41-2-42 2 61 2 53 4 17 14 36 10 77 10 54-1-125-11-36-11-15-16z"/>
+  <g>
+    <use xlink:href="#grove" transform="translate(1136 238) scale(.85)"/>
+    <use xlink:href="#grove" transform="translate(1166 241) scale(-1.2 1.2)"/>
+    <use xlink:href="#grove" transform="translate(1193 247) scale(.84)"/>
+    <use xlink:href="#grove" transform="translate(1227 242) scale(-1.5 1.5)"/>
+    <use xlink:href="#grove" transform="translate(1298 260) scale(1.35)"/>
+    <use xlink:href="#grove" transform="translate(1333 258) scale(-2 2)"/>
+    <path fill="#1b5552" d="m1072 238 15-10 7 2 11-6 24 2q16-14 22-2 9-11 23-4l21-5 7 3 19-7q11-7 21 3l19-1 13 12 17-8 21-8 27 2 11 54-180 6z"/>
+    <use xlink:href="#house" transform="translate(1095 246) scale(.67)"/>
+    <use xlink:href="#house" transform="translate(1118 246) scale(.8)"/>
+    <use xlink:href="#house" transform="translate(1144 248) scale(.72)"/>
+    <use xlink:href="#house" transform="translate(1169 252) scale(.95)"/>
+    <use xlink:href="#house" transform="translate(1206 254)"/>
+    <use xlink:href="#house" transform="translate(1233 254) scale(.84)"/>
+    <path fill="#133f42" d="m1158 263 65-8 30-12 22-3 14-15 14-1 20-9 68 16 70 44-41 9-135-9-61-7z"/>
+    <path fill="#173e46" d="M1059 245h85v2h-85zm32 2h2v7h-2zm-24 0h2v7h-2zm54 0h2v8h-2z"/>
+  </g>
+  <!-- The shaded headland on the west shore -->
+  <path fill="#125257" d="m-60 116 46-2 53 17 30-1 40 17 33 21 36 8 10 14 21-4 33 12 14-3 31 4 27 12 41 5 23 10 27 5 21 6 18 9-15 1 19 2-82 7-133 1-52 23H-60Z"/>
+  <path fill="#296e62" d="m287 200 27 11 41 5 23 10 27 5 21 6 7 4-36-4-8-4-29-4-15-9-27-2zm-232-66 29 4 25 9 33 21 36 8 10 14 24-1 21 9-55-4-52-20z"/>
+  <use xlink:href="#grove" transform="translate(369 244) scale(-.91 .91)"/>
+  <use xlink:href="#grove" transform="translate(312 237) scale(1.3)"/>
+  <use xlink:href="#grove" transform="translate(343 245) scale(-.73 .73)"/>
+  <path fill="#10484f" d="M171 234q21-34 48-25l46 3q48 19 57 10 16-2 23 8l11-5q24 9 37 18l33 4-202 15z"/>
+  <path fill="#ffdd99" d="m350 253 68-7 33 2-24 2-63 2-45 4zm692-11 25-1 40 2-43 1zm92 20 39 7 43 4-50-2z"/>
+  <path fill="#bde0c4" d="m322 260 102-6 31 3zm113 7 59-2-11 3zm590-18 41-1-14 3zm172 33 30 2-73 1z"/>
+</svg>
