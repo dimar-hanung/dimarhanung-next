@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 422 530">
+  <!-- Split blades of wild banana, seen against the cove -->
+  <defs>
+    <g id="leaf">
+      <path d="M0 0C22-18 17-44 50-52l-10 22 16-26q18-14 40-13L83-52l22-20q23-6 40-2l-26 13 35-12q43 1 64 22c-20-5-34-1-43 6l-29 3 18 3q-24 14-49 17l-26-9 21 11-37 9-21-9 13 10Q42-17 0 0Z"/>
+      <path fill="#39785e" d="M3-3q94-78 192-57c-84-5-131 22-192 57Z"/>
+    </g>
+    <g id="plant">
+      <use xlink:href="#leaf" transform="rotate(20) scale(.65)"/>
+      <use xlink:href="#leaf" transform="rotate(4) scale(.84 .75)"/>
+      <use xlink:href="#leaf" transform="rotate(-32) scale(.7 .53)"/>
+      <use xlink:href="#leaf" transform="rotate(-59) scale(.9 .58)"/>
+    </g>
+    <path id="spray" d="M0 1Q20-21 28-58L9-18Q24-62 8-84L1-22q-2-39-22-49l15 48q-9-24-40-26l36 36q-28-19-42-11l37 15q-28-2-32 13z"/>
+  </defs>
+  <g fill="#1e5e4d" transform="translate(416 166) scale(-1 1)">
+    <use xlink:href="#plant" transform="rotate(16) scale(.67)"/>
+    <use xlink:href="#spray" transform="translate(77 72) rotate(14)"/>
+    <use xlink:href="#spray" transform="translate(120 114) rotate(18) scale(.77)"/>
+  </g>
+  <path fill="#0d4340" d="m422 156-37 7-34 11-7 23-29-4-8 21-12 8-21 4-13 24-37 8-3 23-40 10-30 67 80 130h191Z"/>
+  <g fill="#0d4744" transform="translate(408 302) scale(-1 1)">
+    <use xlink:href="#plant" transform="rotate(10) scale(1.36 1.28)"/>
+    <use xlink:href="#leaf" transform="rotate(20) scale(1.46)"/>
+  </g>
+  <path fill="#082f35" d="m422 211-76 37-67 30-22 43-107 47-30 35-96 56 398 59Z"/>
+  <g fill="#082f35">
+    <use xlink:href="#spray" transform="translate(132 377) rotate(-10)"/>
+    <use xlink:href="#spray" transform="translate(166 366) rotate(9) scale(.78)"/>
+    <use xlink:href="#spray" transform="translate(103 398) rotate(-10) scale(.65)"/>
+    <use xlink:href="#plant" transform="translate(300 342) scale(-1.08 1.15)"/>
+  </g>
+  <g fill="#0e4846">
+    <use xlink:href="#leaf" transform="translate(419 473) scale(-1.48 1.52) rotate(6)"/>
+    <use xlink:href="#leaf" transform="translate(436 468) scale(-1.25 1.34) rotate(-27)"/>
+    <use xlink:href="#leaf" transform="translate(418 416) scale(-1.2 1.25) rotate(-56)"/>
+  </g>
+  <g fill="#082f35">
+    <use xlink:href="#spray" transform="translate(201 489) rotate(-30) scale(1.55)"/>
+    <use xlink:href="#spray" transform="translate(262 505) rotate(-26) scale(1.74)"/>
+    <use xlink:href="#spray" transform="translate(317 500) rotate(22) scale(2.14)"/>
+    <use xlink:href="#spray" transform="translate(395 491) rotate(-8) scale(1.4)"/>
+    <path d="M135 461c39-6 49-20 57-32l75 17 103 9 52-26v101H135Z"/>
+  </g>
+</svg>
