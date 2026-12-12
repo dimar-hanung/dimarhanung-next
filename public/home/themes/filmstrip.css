@@ -397,8 +397,13 @@
 
 /* Pull the strip through the stationary registration marks once, when seen. */
 @keyframes film-thread {
-  from { translate: 100% 0; }
-  to { translate: 0 0; }
+  0%, 100% { translate: 0 0; }
+  38% { translate: 34% 0; }
+}
+
+@keyframes film-exposure {
+  0%, 100% { opacity: 1; }
+  38% { opacity: 0.54; }
 }
 
 /* One frame pitch. The black backing spans the seams between transformed
@@ -645,7 +650,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .film-gate[data-threading] .film-frame {
-      animation: film-thread 900ms cubic-bezier(.19, .8, .12, 1);
+      animation: film-thread 1.15s cubic-bezier(.32, 0, .13, 1);
+    }
+
+    .film-gate[data-threading] .film-frame[data-offset="0"] img {
+      animation: film-exposure 1.15s ease-out;
     }
 
     .film-frame {
