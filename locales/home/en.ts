@@ -64,7 +64,7 @@ const en = {
   },
   themes: {
     title: "Change the look of this page",
-    sub: "Eleven complete designs for this same page. I researched and built each one with AI, then checked and edited it by hand. Your pick is saved for your next visit.",
+    sub: (count: number) => `Choose from ${count} designs for this page. I researched and built each one with AI, then checked and edited it by hand. Your pick is saved for your next visit.`,
     listLabel: "Themes",
     current: (name: string, description: string) => `Now showing ${name}. ${description}`,
     items: {
@@ -94,6 +94,10 @@ const en = {
         name: "Mouse Swarm",
         description: "A shared design canvas where ten cursors, some of them bots, build the page while you watch.",
       },
+      alloy: { name: "Alloy", description: "A polished metal sculpture turns in the light, rendered in 3D with Three.js." },
+      selat: { name: "Selat", description: "A coastal panorama unfolds in layers, from distant peaks to the water’s edge." },
+      filmstrip: { name: "Filmstrip", description: "Browse my projects one frame at a time on a strip of film." },
+      squeeze: { name: "Squeeze", description: "A poster with elastic lettering. Move across my name to stretch the letters." },
     } satisfies Record<HomeThemeId, ThemeCopy>,
     // Copy for a theme's slot components (pages/(home)/components/themes/<id>/).
     // Each theme owns its block; add the same keys to id.ts.
@@ -164,6 +168,14 @@ const en = {
         skip: "Skip",
         skipLabel: "Skip the build",
       },
+      alloy: {},
+      selat: {},
+      filmstrip: {
+        previous: "Previous frame",
+        next: "Next frame",
+        gallery: "Project gallery",
+      },
+      squeeze: {},
     },
   },
   work: {
