@@ -77,9 +77,14 @@ onMounted(() => {
     }
 
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) wake();
-      else reset();
+      visible = !!entry?.isIntersecting;
+      if (visible) {
+        // The picker keeps its scroll position; unfold only once the coast is in view.
+        frame.dataset.entered = "";
+        wake();
+      } else {
+        reset();
+      }
     });
     observer.observe(frame);
     const controller = new AbortController();
