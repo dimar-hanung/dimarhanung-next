@@ -8,7 +8,9 @@
     @keydown.right.exact.prevent="advance(1, $event)"
   >
     <div
+      ref="gate"
       class="film-gate"
+      :data-threading="threading || undefined"
       :data-dragging="pull !== 0 || undefined"
       :style="{ '--pull': `${pull}px` }"
       @pointerdown="startDrag"
@@ -86,6 +88,15 @@ const reel = projects
 // Key by physical position, wrapping only the data. The same frames travel
 // through the gate even across the splice between the last and first project.
 const position = ref(0);
+const gate = ref<HTMLElement>();
+const threading = ref(false);
+const { stop } = useIntersectionObserver(gate, ([entry]) => {
+  if (entry?.isIntersecting) {
+    threading.value = true;
+    stop();
+  }
+}, { threshold: 0.25 });
+
 const wrap = (index: number) => ((index % reel.length) + reel.length) % reel.length;
 const pad = (value: number) => String(value).padStart(2, "0");
 const numberOf = (index: number) => pad(wrap(index) + 1);
@@ -103,6 +114,7 @@ const destination = computed(() => {
 
 function advance(direction: -1 | 1, event?: KeyboardEvent) {
   if (event?.repeat) return;
+  threading.value = false;
   position.value += direction;
   // The focused project link disappears on a frame with no public URL.
   if (event && !destination.value && event.target instanceof HTMLAnchorElement) {
@@ -117,6 +129,7 @@ let start: { id: number; x: number; y: number; pitch: number; offset: number } |
 
 function startDrag(event: PointerEvent) {
   if (!event.isPrimary || event.button !== 0 || start) return;
+  threading.value = false;
   const gate = event.currentTarget as HTMLElement;
   const frame = (event.target as HTMLElement).closest<HTMLElement>(".film-frame");
   gate.setPointerCapture(event.pointerId);
