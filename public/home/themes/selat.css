@@ -335,7 +335,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    & .selat-scene [data-depth] {
+    & .selat-scene[data-entered] [data-depth] {
       animation: selat-unfold 950ms cubic-bezier(.17,.72,.2,1) var(--delay, 0ms) backwards;
     }
 
