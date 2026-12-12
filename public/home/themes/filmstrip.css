@@ -77,8 +77,6 @@
   --perfs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' preserveAspectRatio='none'%3E%3Crect x='11' width='18' height='14' fill='%23f6f1e4' rx='2.5'/%3E%3C/svg%3E");
   --cross: linear-gradient(var(--register) 0 0) center / 100% 1px no-repeat,
     linear-gradient(var(--register) 0 0) center / 1px 100% no-repeat;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.06' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-image: var(--grain);
 
   :focus-visible {
     outline: 3px solid var(--focus);
@@ -397,6 +395,12 @@
   }
 }
 
+/* Pull the strip through the stationary registration marks once, when seen. */
+@keyframes film-thread {
+  from { translate: 100% 0; }
+  to { translate: 0 0; }
+}
+
 /* One frame pitch. The black backing spans the seams between transformed
    frames; it also gives the lifted strip a single, continuous shadow. */
 .home-page[data-theme="filmstrip"] {
@@ -529,7 +533,6 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--grain);
     box-shadow: inset 0 0 4px #342b2159;
   }
 
@@ -641,6 +644,10 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .film-gate[data-threading] .film-frame {
+      animation: film-thread 900ms cubic-bezier(.19, .8, .12, 1);
+    }
+
     .film-frame {
       transition: transform var(--advance);
       transform: translateX(calc(var(--offset) * 100% + var(--pull)));
@@ -1055,10 +1062,6 @@
       height: 16px;
       background: var(--cross);
     }
-  }
-
-  [data-part="contact-panel"] {
-    background: var(--grain), var(--stock);
   }
 
   [data-part="contact-email"] {
