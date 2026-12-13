@@ -8,7 +8,7 @@
     <div class="mx-auto max-w-7xl px-5 sm:px-6">
       <div data-part="themes-head" class="mb-[26px] sm:mb-8">
         <h2 id="themes-heading" data-part="section-title" class="section-title">{{ t.themes.title }}</h2>
-        <p data-part="section-sub" class="section-sub">{{ t.themes.sub }}</p>
+        <p data-part="section-sub" class="section-sub">{{ t.themes.sub(HOME_THEME_IDS.length) }}</p>
       </div>
 
       <!-- Phones: one row that scrolls sideways. From sm: a grid. -->

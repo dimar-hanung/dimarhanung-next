@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 490 500">
+  <defs>
+    <!-- Staggered pinnae on a single bowed spine -->
+    <path id="frond" d="M-5 2Q45-51 103-42l-15 4q44-6 75 27l-14-6q32 19 38 64l-13-24 3 15-17-27 4 22-19-30 4 17-11-11-11-19 13 25-18-16-9-19 6 20-16-22 4 19L91-21l5 19-9-9-9-15 1 10-8-9-6 17-1-17-14 24 4-21L39 5l4-20L21 9l9-16L0 7Z"/>
+    <g id="crown">
+      <use xlink:href="#frond" transform="rotate(-80) scale(.41 .58)"/>
+      <use xlink:href="#frond" transform="rotate(26) scale(-.83 .8)"/>
+      <use xlink:href="#frond" transform="rotate(-32) scale(.8 .77)"/>
+      <use xlink:href="#frond" transform="rotate(-1) scale(-.84 .71)"/>
+      <use xlink:href="#frond" transform="rotate(-28) scale(-.73 .82)"/>
+      <use xlink:href="#frond" transform="rotate(8) scale(.96 .92)"/>
+      <use xlink:href="#frond" transform="rotate(39) scale(.77 .87)"/>
+      <use xlink:href="#frond" transform="rotate(63) scale(.62 .65)"/>
+      <use xlink:href="#frond" transform="rotate(-76) scale(-.53 .64)"/>
+      <path d="M-27-5 10-12 21 6 12 6l7 22-11-9-3 22L0 13l-12 21 6-22-18 12 9-16z"/>
+      <circle r="8" cx="10" cy="10"/>
+      <circle r="7" cx="-9" cy="12"/>
+    </g>
+    <g id="palm">
+      <path d="M-10-3c-94 71-100 204-186 273l39 6q38-50 63-130l7-10-2-2 10-19c14-39 35-81 83-114Z"/>
+      <path fill="#42745a" d="M-3-1c-41 36-72 83-86 133l13-21-13 39 8-14-26 63 2-15-24 49-19 6 22-25 13-28 3-16 9-13 5-15-2-4 7-5 18-52 19-26 10-22Z"/>
+      <use xlink:href="#crown"/>
+    </g>
+  </defs>
+  <g fill="#0c4142">
+    <use xlink:href="#palm" transform="translate(85 130) rotate(-18) scale(.86 .72)"/>
+    <use xlink:href="#palm" transform="translate(325 232) rotate(-6) scale(.38 .48)"/>
+    <use xlink:href="#palm" transform="translate(261 189) scale(.57 .65)"/>
+  </g>
+  <use xlink:href="#palm" fill="#082f35" transform="translate(195 103) rotate(-4)"/>
+  <g fill="#256356">
+    <path d="M197 102q58-42 112-24l-30-1 31 6-25-1 17 7-28-8-19 3 5-3-37 10 19-3-27 8 10-6Z"/>
+    <path d="M200 104q63-9 103 44l-14-12 6 13-13-20-18-8-12-10-14 1-6-4-18 2zm-6-8q23-51 66-70l-25 19 17-7-24 14-6 11-1-5zM85 42q49-1 97 46l-47-32 5 8-20-13z"/>
+  </g>
+  <path fill="#082f35" d="M0 204q20 23 44 14l27 20 41-7 37 18 21-2 18 17 28 11 19 22 48 7 3 14 30 10 38 56L0 438Z"/>
+  <path fill="#10504a" d="M35 307q46-2 65 2l35 14 72-8 60 38 64 14 25 18-51-9-39-12-37-7-12 2-68-15-61-17z"/>
+  <path fill="#082f35" d="M73 368q88-14 102-84 8 29-13 47 38-22 66-15l-41 22q33-8 68 5l-37 3q57 5 77 31l-93-14-47 17zm199-4q8-43 30-59l-8 24q8-14 25-13l-17 17q31-18 40-11l-33 18q36-6 48 2l-35 5q20 6 34 27z"/>
+</svg>

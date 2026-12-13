@@ -47,7 +47,7 @@ const id: HomeMessages = {
   },
   themes: {
     title: "Ganti tampilan halaman ini",
-    sub: "Sebelas desain lengkap untuk halaman yang sama. Saya riset dan bangun tiap desain bersama AI, lalu saya periksa dan rapikan sendiri. Pilihan Anda tersimpan untuk kunjungan berikutnya.",
+    sub: (count: number) => `Pilih salah satu dari ${count} desain halaman ini. Saya riset dan bangun tiap desain bersama AI, lalu saya periksa dan rapikan sendiri. Pilihan Anda tersimpan untuk kunjungan berikutnya.`,
     listLabel: "Tema",
     current: (name: string, description: string) => `Sekarang: ${name}. ${description}`,
     items: {
@@ -83,6 +83,10 @@ const id: HomeMessages = {
         name: "Mouse Swarm",
         description: "Kanvas desain bersama: sepuluh kursor, sebagian di antaranya bot, menyusun halaman ini di depan Anda.",
       },
+      alloy: { name: "Alloy", description: "Cahaya memantul saat patung logam 3D berputar. Dibuat dengan Three.js." },
+      selat: { name: "Selat", description: "Panorama pesisir terbuka lapis demi lapis, dari puncak gunung hingga tepi laut." },
+      filmstrip: { name: "Filmstrip", description: "Geser rol film untuk melihat proyek saya satu per satu." },
+      squeeze: { name: "Squeeze", description: "Poster dengan huruf lentur. Geser jari atau kursor di atas nama saya untuk meregangkan hurufnya." },
     },
     extras: {
       // ---- theme: modern ----
@@ -144,6 +148,14 @@ const id: HomeMessages = {
         skip: "Lewati",
         skipLabel: "Lewati animasinya",
       },
+      alloy: {},
+      selat: {},
+      filmstrip: {
+        previous: "Bingkai sebelumnya",
+        next: "Bingkai berikutnya",
+        gallery: "Galeri proyek",
+      },
+      squeeze: {},
     },
   },
   work: {

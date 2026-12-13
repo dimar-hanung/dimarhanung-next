@@ -23,6 +23,10 @@ export const HOME_THEME_IDS = [
   "pixel",
   "lab",
   "swarm",
+  "alloy",
+  "selat",
+  "filmstrip",
+  "squeeze",
 ] as const;
 
 export type HomeThemeId = (typeof HOME_THEME_IDS)[number];
@@ -46,19 +50,17 @@ export interface HomeTheme {
   thumbnail: string;
 }
 
-// Modern's fonts. The stubs below reuse them so they look like modern until
-// their author gives them their own.
 const MODERN_FONTS = ["https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"];
 const MODERN_FONT_FACES = ['400 1em "Outfit"', '700 1em "Outfit"'];
 
-// A theme that is registered but not designed yet: it inherits modern.
-function stub(id: HomeThemeId): HomeTheme {
+// Self-hosted faces are declared in the theme's own stylesheet.
+function localTheme(id: HomeThemeId, scheme: HomeTheme["scheme"], fontFaces: string[]): HomeTheme {
   return {
     id,
     css: `/home/themes/${id}.css`,
-    fonts: MODERN_FONTS,
-    fontFaces: MODERN_FONT_FACES,
-    scheme: "auto",
+    fonts: [],
+    fontFaces,
+    scheme,
     thumbnail: `/home/themes/${id}.webp`,
   };
 }
@@ -185,6 +187,11 @@ export const HOME_THEMES: Record<HomeThemeId, HomeTheme> = {
     scheme: "light",
     thumbnail: "/home/themes/swarm.webp",
   },
+
+  alloy: localTheme("alloy", "dark", ['400 1em "Space Grotesk"', '600 1em "Space Grotesk"']),
+  selat: localTheme("selat", "light", ['600 1em "Fraunces"']),
+  filmstrip: localTheme("filmstrip", "light", ['600 1em "Barlow Condensed"']),
+  squeeze: localTheme("squeeze", "light", ['400 1em "Bricolage Grotesque"', '800 1em "Bricolage Grotesque"']),
 };
 
 export function isHomeThemeId(value: unknown): value is HomeThemeId {
