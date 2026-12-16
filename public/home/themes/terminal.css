@@ -626,7 +626,7 @@
   transform: none;
 }
 
-/* ---------- Services: three dialogs ---------- */
+/* ---------- Services: dialogs ---------- */
 
 .home-page[data-theme="terminal"] [data-part="services"] {
   border-block: 3px double var(--rule-strong);
@@ -660,7 +660,7 @@
   display: none;
 }
 
-/* The icon slot becomes the dialog's index line: [1/3], [2/3], [3/3]. */
+/* The icon slot becomes the dialog's index line. */
 .home-page[data-theme="terminal"] [data-part="service-list"] {
   counter-reset: terminal-service;
 }
@@ -670,7 +670,7 @@
 }
 
 .home-page[data-theme="terminal"] [data-part="service-icon"]::before {
-  content: "[" counter(terminal-service) "/3]";
+  content: "[" counter(terminal-service) "/" attr(data-total) "]";
 }
 
 .home-page[data-theme="terminal"] [data-part="service-title"] {
