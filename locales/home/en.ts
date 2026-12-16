@@ -7,7 +7,7 @@ import type { HomeThemeId } from "~/data/home-themes";
 const budgets = ["$20-60", "$60-300", "$300-600", "$600+", "Not sure yet"];
 const startingPrice = "Projects start from about $20.";
 
-export type NeedKey = "web" | "ai" | "frontend" | "other";
+export type NeedKey = "web" | "ai" | "frontend" | "video" | "other";
 
 // Name and one line per theme in the theme picker (data/home-themes.ts).
 interface ThemeCopy {
@@ -195,7 +195,7 @@ const en = {
   },
   services: {
     title: "How I can help",
-    sub: "Three ways teams usually work with me. Not sure which fits? Describe the problem and I'll suggest one.",
+    sub: "Not sure which service fits? Tell me what you have in mind and I'll suggest one.",
     startingPrice,
     timelineLabel: "Typical timeline",
     ask: "Ask about this",
@@ -233,10 +233,17 @@ const en = {
         ],
         timeline: "1–3 weeks",
       },
+      {
+        need: "video" as NeedKey,
+        title: "Promotional and short-form videos",
+        body: "I make videos to introduce your product or service. For short clips, I can adapt a trending TikTok format to your message.",
+        samplesLabel: "My work on TikTok",
+        timeline: "Varies by project",
+      },
     ],
   },
   process: {
-    title: "How we'd work together",
+    title: "How we'd build your app",
     steps: [
       {
         title: "30-minute intro call",
@@ -258,7 +265,7 @@ const en = {
   },
   contact: {
     title: "Have a project in mind?",
-    lead: `Tell me what you're building. I reply within one working day with questions or a first plan, and the first call is free.`,
+    lead: `Tell me about your project. I reply within one working day with questions or a first plan, and the first call is free.`,
     emailLabel: "Email",
     copyEmail: "Copy email",
     copied: "Copied",
@@ -281,6 +288,7 @@ const en = {
       web: "New web app",
       ai: "AI prototype → product",
       frontend: "Frontend polish",
+      video: "Video creation",
       other: "Something else",
     } as Record<NeedKey, string>,
     needError: "Pick one so I know where to start.",
@@ -289,6 +297,7 @@ const en = {
     budgets,
     message: "About the project",
     messagePlaceholder: "What are you building, and what does done look like?",
+    videoPlaceholder: "Who is the video for, and what should it say? Share a link to an example if you have one.",
     messageError: "A sentence or two helps me reply with something useful.",
     submit: "Send via WhatsApp",
     note: "Opens WhatsApp with your message filled in.",
