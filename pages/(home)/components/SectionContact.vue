@@ -133,7 +133,7 @@
                 id="inquiry-message"
                 ref="messageInput"
                 v-model="message"
-                :placeholder="t.form.messagePlaceholder"
+                :placeholder="need === 'video' ? t.form.videoPlaceholder : t.form.messagePlaceholder"
                 :aria-invalid="errors.message"
                 :aria-describedby="errors.message ? 'inquiry-message-error' : undefined"
                 data-part="field-input"
@@ -193,7 +193,7 @@ import type { NeedKey } from "~/locales/home/en";
 
 const EMAIL = "dimarhanung@gmail.com";
 const WHATSAPP_NUMBER = "6287837092992";
-const NEED_KEYS: NeedKey[] = ["web", "ai", "frontend", "other"];
+const NEED_KEYS: NeedKey[] = ["web", "ai", "frontend", "video", "other"];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const { t } = useHomeI18n();
