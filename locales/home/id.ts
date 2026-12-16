@@ -175,7 +175,7 @@ const id: HomeMessages = {
   },
   services: {
     title: "Yang bisa saya bantu",
-    sub: "Tiga cara tim biasanya bekerja dengan saya. Belum yakin yang mana? Ceritakan masalahnya, nanti saya sarankan.",
+    sub: "Belum yakin harus pilih yang mana? Ceritakan kebutuhan Anda, nanti saya sarankan layanan yang sesuai.",
     startingPrice,
     timelineLabel: "Perkiraan waktu",
     ask: "Tanya soal ini",
@@ -213,10 +213,17 @@ const id: HomeMessages = {
         ],
         timeline: "1-3 minggu",
       },
+      {
+        need: "video" as NeedKey,
+        title: "Video promosi dan video pendek",
+        body: "Saya buatkan video untuk mengenalkan produk atau jasa Anda. Gaya video pendeknya bisa mengikuti tren TikTok yang Anda suka.",
+        samplesLabel: "Contoh karya di TikTok",
+        timeline: "Sesuai proyek",
+      },
     ],
   },
   process: {
-    title: "Cara kita bekerja sama",
+    title: "Cara kita mengembangkan aplikasi",
     steps: [
       {
         title: "Obrolan awal 30 menit",
@@ -237,8 +244,8 @@ const id: HomeMessages = {
     ],
   },
   contact: {
-    title: "Punya proyek yang ingin dibangun?",
-    lead: `Ceritakan apa yang sedang Anda bangun. Saya balas dalam satu hari kerja dengan pertanyaan atau rencana awal, dan obrolan pertama gratis.`,
+    title: "Punya proyek yang ingin dibahas?",
+    lead: `Ceritakan kebutuhan Anda. Saya balas dalam satu hari kerja dengan pertanyaan atau rencana awal, dan obrolan pertama gratis.`,
     emailLabel: "Email",
     copyEmail: "Salin email",
     copied: "Tersalin",
@@ -261,6 +268,7 @@ const id: HomeMessages = {
       web: "Aplikasi web baru",
       ai: "Prototipe AI → produk",
       frontend: "Rapikan frontend",
+      video: "Pembuatan video",
       other: "Lainnya",
     },
     needError: "Pilih satu supaya saya tahu harus mulai dari mana.",
@@ -269,6 +277,7 @@ const id: HomeMessages = {
     budgets,
     message: "Tentang proyek",
     messagePlaceholder: "Apa yang sedang Anda bangun, dan seperti apa hasil akhirnya?",
+    videoPlaceholder: "Video ini untuk siapa dan apa pesannya? Jika ada, sertakan tautan contoh video.",
     messageError: "Satu atau dua kalimat sudah cukup supaya balasan saya berguna.",
     submit: "Kirim lewat WhatsApp",
     note: "WhatsApp akan terbuka dengan pesan yang sudah terisi.",
